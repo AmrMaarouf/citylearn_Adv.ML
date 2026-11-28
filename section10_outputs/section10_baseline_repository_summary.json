@@ -1,0 +1,132 @@
+{
+  "project": "Advanced ML Project \u2014 CityLearn 3.6.0",
+  "section": 10,
+  "purpose": "Pre-computed Annual, Seasonal, Monthly, Per-Zone, and Tariff-Block Baseline Repository for Final PPO/SAC/TD3 Comparison",
+  "global_seed": 42,
+  "zones": [
+    "ZONE1",
+    "ZONE2",
+    "ZONE3",
+    "ZONE4"
+  ],
+  "policies_benchmarked": [
+    "No-Control (Zero Action)",
+    "CityLearn BasicRBC",
+    "SB3 TariffAwareRBC (Heuristic)"
+  ],
+  "seasons": [
+    "Winter (12, 1, 2)",
+    "Spring / Fall (3\u20135, 10\u201311)",
+    "Summer Peak (6\u20139)"
+  ],
+  "tariff_blocks": [
+    "Hours 1\u20137 (Off-Peak)",
+    "Hours 8\u201316 (Mid-Peak)",
+    "Hours 17\u201321 (On-Peak)",
+    "Hours 22\u201324 (Off-Peak)"
+  ],
+  "calendar_alignment_audit": {
+    "ZONE1": {
+      "zone": "ZONE1",
+      "verified_row_offset": 0,
+      "all_pos_hours": 6904,
+      "all_pos_mae_off0": 1.0929416980817006e-06,
+      "all_pos_mae_off1": 7.574193777225248,
+      "full_yr_clipped_mae": 1.0131603203705455e-06,
+      "n_steps": 8759
+    },
+    "ZONE2": {
+      "zone": "ZONE2",
+      "verified_row_offset": 0,
+      "all_pos_hours": 6472,
+      "all_pos_mae_off0": 8.85273257740342e-07,
+      "all_pos_mae_off1": 6.709955312186629,
+      "full_yr_clipped_mae": 8.416830647114845e-07,
+      "n_steps": 8759
+    },
+    "ZONE3": {
+      "zone": "ZONE3",
+      "verified_row_offset": 0,
+      "all_pos_hours": 6430,
+      "all_pos_mae_off0": 9.385043227637207e-07,
+      "all_pos_mae_off1": 6.530338208848084,
+      "full_yr_clipped_mae": 8.791577431707992e-07,
+      "n_steps": 8759
+    },
+    "ZONE4": {
+      "zone": "ZONE4",
+      "verified_row_offset": 0,
+      "all_pos_hours": 6149,
+      "all_pos_mae_off0": 7.755484113228439e-07,
+      "all_pos_mae_off1": 5.620695524118436,
+      "full_yr_clipped_mae": 7.599493132370979e-07,
+      "n_steps": 8759
+    }
+  },
+  "section8_crosscheck": {
+    "checked": true,
+    "max_abs_kpi_diff": 2.220446049250313e-16,
+    "max_abs_cost_diff": 5.820766091346741e-11,
+    "status": "EXACT_MATCH_WITH_SECTION_8"
+  },
+  "runtime_seconds": 318.52,
+  "runtime_warnings_count": 0,
+  "close_errors": [],
+  "reusable_rl_comparison_note": "After training PPO, SAC, and TD3, call `profile_sb3_policy_granular(model, policy_name=...)` and concatenate with `section10_hourly_profiles.csv.gz` + `section10_annual_per_zone_baselines.csv` to generate direct Annual, Seasonal, Monthly, Per-Zone, and Tariff-Block comparisons.",
+  "artifacts_exported_before_summary": [
+    {
+      "artifact": "section10_baseline_dashboard.png",
+      "success": true,
+      "size_bytes": 288529,
+      "error": "-"
+    },
+    {
+      "artifact": "section10_annual_per_zone_baselines.csv",
+      "success": true,
+      "size_bytes": 7164,
+      "error": "-"
+    },
+    {
+      "artifact": "section10_annual_macro_baselines.csv",
+      "success": true,
+      "size_bytes": 3019,
+      "error": "-"
+    },
+    {
+      "artifact": "section10_seasonal_per_zone_baselines.csv",
+      "success": true,
+      "size_bytes": 16404,
+      "error": "-"
+    },
+    {
+      "artifact": "section10_seasonal_macro_baselines.csv",
+      "success": true,
+      "size_bytes": 5885,
+      "error": "-"
+    },
+    {
+      "artifact": "section10_monthly_per_zone_baselines.csv",
+      "success": true,
+      "size_bytes": 60545,
+      "error": "-"
+    },
+    {
+      "artifact": "section10_tariff_block_per_zone.csv",
+      "success": true,
+      "size_bytes": 21518,
+      "error": "-"
+    },
+    {
+      "artifact": "section10_tariff_block_macro.csv",
+      "success": true,
+      "size_bytes": 7584,
+      "error": "-"
+    },
+    {
+      "artifact": "section10_hourly_profiles.csv.gz",
+      "success": true,
+      "size_bytes": 5156243,
+      "error": "-"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Gate,Category,Status,Reason
+Gymnasium / SB3 API Compatibility,API,PASS,-
+Full Annual Rollout (declared horizon),Rollout,PASS,-
+Cross-Instance Determinism (Fresh A vs Fresh B),Determinism,PASS,-
+Post-Full-Year Reset Hygiene,Reset,PASS,-
+4-Zone DummyVecEnv Isolation vs Standalone,VecEnv,PASS,-
+PPO Parameter Update Verification,PPO,PASS,-
+SAC Parameter Update Verification,SAC,PASS,-
+TD3 Parameter Update Verification,TD3,PASS,-
+PPO/SAC/TD3 Checkpoint Save/Load,Checkpoint,PASS,-
+Cleanup Integrity (0 close errors),Cleanup,PASS,-
