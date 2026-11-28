@@ -1,0 +1,196 @@
+{
+  "project": "Advanced ML Project",
+  "section": 7,
+  "global_seed": 42,
+  "tested_zones": [
+    "ZONE1",
+    "ZONE2",
+    "ZONE3",
+    "ZONE4"
+  ],
+  "observation_dim": 89,
+  "action_dim": 25,
+  "versions": {
+    "python": "3.12.8",
+    "citylearn": "3.6.0",
+    "stable_baselines3": "2.9.0",
+    "gymnasium": "1.3.0",
+    "torch": "2.14.1",
+    "numpy": "2.5.2"
+  },
+  "annual_horizon": {
+    "note": "Per-zone horizon from env.unwrapped.time_steps; not hardcoded.",
+    "per_zone": {
+      "ZONE1": {
+        "declared_time_steps": 8760,
+        "observed_transitions": 8759,
+        "matches_declared_minus_1": true
+      },
+      "ZONE2": {
+        "declared_time_steps": 8760,
+        "observed_transitions": 8759,
+        "matches_declared_minus_1": true
+      },
+      "ZONE3": {
+        "declared_time_steps": 8760,
+        "observed_transitions": 8759,
+        "matches_declared_minus_1": true
+      },
+      "ZONE4": {
+        "declared_time_steps": 8760,
+        "observed_transitions": 8759,
+        "matches_declared_minus_1": true
+      }
+    }
+  },
+  "algorithm_smoke_config": {
+    "SMOKE_TIMESTEPS": 256,
+    "DET_STEPS": 48,
+    "VEC_STEPS": 24,
+    "algorithms": [
+      "PPO",
+      "SAC",
+      "TD3"
+    ],
+    "device": "cpu"
+  },
+  "test_statuses": {
+    "API Compatibility": "PASS",
+    "Full Year Rollout": "PASS",
+    "Determinism & Reset Hygiene": "PASS",
+    "Vec Env Isolation": "PASS",
+    "SB3 Training & Checkpoint": "PASS",
+    "Cleanup": "PASS"
+  },
+  "mandatory_gates": [
+    {
+      "key": "api_compat",
+      "category": "API",
+      "label": "Gymnasium / SB3 API Compatibility",
+      "value": true,
+      "reason": ""
+    },
+    {
+      "key": "full_year",
+      "category": "Rollout",
+      "label": "Full Annual Rollout (declared horizon)",
+      "value": true,
+      "reason": ""
+    },
+    {
+      "key": "determinism_ab",
+      "category": "Determinism",
+      "label": "Cross-Instance Determinism (Fresh A vs Fresh B)",
+      "value": true,
+      "reason": ""
+    },
+    {
+      "key": "reset_hygiene",
+      "category": "Reset",
+      "label": "Post-Full-Year Reset Hygiene",
+      "value": true,
+      "reason": ""
+    },
+    {
+      "key": "vec_isolation",
+      "category": "VecEnv",
+      "label": "4-Zone DummyVecEnv Isolation vs Standalone",
+      "value": true,
+      "reason": ""
+    },
+    {
+      "key": "ppo_training",
+      "category": "PPO",
+      "label": "PPO Parameter Update Verification",
+      "value": true,
+      "reason": ""
+    },
+    {
+      "key": "sac_training",
+      "category": "SAC",
+      "label": "SAC Parameter Update Verification",
+      "value": true,
+      "reason": ""
+    },
+    {
+      "key": "td3_training",
+      "category": "TD3",
+      "label": "TD3 Parameter Update Verification",
+      "value": true,
+      "reason": ""
+    },
+    {
+      "key": "checkpoint_all",
+      "category": "Checkpoint",
+      "label": "PPO/SAC/TD3 Checkpoint Save/Load",
+      "value": true,
+      "reason": ""
+    },
+    {
+      "key": "cleanup",
+      "category": "Cleanup",
+      "label": "Cleanup Integrity (0 close errors)",
+      "value": true,
+      "reason": ""
+    }
+  ],
+  "warning_counts": {
+    "BENIGN": 0,
+    "REVIEW": 0,
+    "CRITICAL": 0
+  },
+  "critical_warnings_present": false,
+  "cleanup_errors": [],
+  "csv_export_manifest": [
+    {
+      "filename": "section7_api_compatibility_results.csv",
+      "success": true,
+      "size_bytes": 201,
+      "error": null
+    },
+    {
+      "filename": "section7_full_year_results.csv",
+      "success": true,
+      "size_bytes": 674,
+      "error": null
+    },
+    {
+      "filename": "section7_determinism_results.csv",
+      "success": true,
+      "size_bytes": 409,
+      "error": null
+    },
+    {
+      "filename": "section7_vecenv_results.csv",
+      "success": true,
+      "size_bytes": 446,
+      "error": null
+    },
+    {
+      "filename": "section7_sb3_smoke_results.csv",
+      "success": true,
+      "size_bytes": 523,
+      "error": null
+    },
+    {
+      "filename": "section7_warning_log.csv",
+      "success": true,
+      "size_bytes": 47,
+      "error": null
+    },
+    {
+      "filename": "section7_final_gate_summary.csv",
+      "success": true,
+      "size_bytes": 540,
+      "error": null
+    }
+  ],
+  "csv_export_errors": [],
+  "final_verdict": "PASS \u2014 END-TO-END MULTI-ZONE RL PIPELINE VERIFIED FOR TRAINING",
+  "vec_isolation_float_dtype_note": "Standalone rewards are cast to vec reward dtype (float32, SB3 buf_rews dtype) before comparison. This eliminates IEEE-754 rounding artifacts at large reward magnitudes (~400). A half-ULP defensive check confirms the original float64\u2194float32 difference is numerically bounded, not a state-contamination signal.",
+  "json_export": {
+    "filename": "section7_verification_summary.json",
+    "write_strategy": "atomic_staged_replace",
+    "size_bytes_omitted_reason": "Intentionally omitted: a JSON file cannot reliably embed its own exact final on-disk byte size because modifying that field alters the file length. Final write success and exact on-disk size_bytes are reported in the displayed Export Manifest after atomic replacement."
+  }
+}

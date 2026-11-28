@@ -1,0 +1,5 @@
+Zone,A ts,B ts,Post ts,Steps A/B,A vs B |Obs Δ|,A vs B |Rew Δ|,A vs Post |Obs Δ|,A vs Post |Rew Δ|,Det (A=B)?,Det reason,Reset Hygiene?
+ZONE1,0,0,0,48/48,0.00e+00,0.00e+00,0.00e+00,0.00e+00,True,-,True
+ZONE2,0,0,0,48/48,0.00e+00,0.00e+00,0.00e+00,0.00e+00,True,-,True
+ZONE3,0,0,0,48/48,0.00e+00,0.00e+00,0.00e+00,0.00e+00,True,-,True
+ZONE4,0,0,0,48/48,0.00e+00,0.00e+00,0.00e+00,0.00e+00,True,-,True

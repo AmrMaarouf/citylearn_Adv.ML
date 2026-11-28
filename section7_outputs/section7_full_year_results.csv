@@ -1,0 +1,5 @@
+Zone,Declared,Observed,Horizon Match?,Final ts,Term / Trunc,Type-Valid?,Cum. Rew (Diag),Mean / Std,Min / Max,Pre / Post OOB,Finite & In-Space,Time (s),Steps/s,Exhausted (usable),Status
+ZONE1,8760,8759,True,8759,True / False,True,-1779954.9,-203.21 / 104.87,-692.51 / -23.43,0 / 0,True,24.34,360.0,True,PASS
+ZONE2,8760,8759,True,8759,True / False,True,-1545909.2,-176.49 / 85.30,-583.94 / -18.91,0 / 0,True,26.07,336.0,True,PASS
+ZONE3,8760,8759,True,8759,True / False,True,-1576523.4,-179.99 / 89.79,-660.43 / -18.42,0 / 0,True,25.31,346.0,True,PASS
+ZONE4,8760,8759,True,8759,True / False,True,-1437023.7,-164.06 / 72.64,-561.61 / -19.92,0 / 0,True,25.6,342.0,True,PASS

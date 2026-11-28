@@ -1,0 +1,8 @@
+Gate,Category,Status,Reason
+Normalized 0.0 Maps to Physical Zero Across All 25 Dims & 4 Zones,Zero-Action,PASS,-
+CityLearn 3.6.0 RBC Inspection & Required BasicRBC 3-Step Probe Passed,RBC Audit,PASS,-
+Wrapped SB3 vs Raw CityLearn Equivalence Across All 4 Zones,Equivalence,PASS,-
+No-Control Core District KPIs Match 1.000 Across All 4 Zones,Reference,PASS,-
+Full-Year Baselines Complete & All Core/Raw Metrics Finite,Benchmarks,PASS,-
+Rule-Based Evaluation Protocol Determinism Verified (ZONE1),Determinism,PASS,-
+All Environments Closed Without Close Errors,Cleanup,PASS,-

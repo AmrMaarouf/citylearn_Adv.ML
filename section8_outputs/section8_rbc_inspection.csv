@@ -1,0 +1,4 @@
+RBC Class,Class Found?,Instantiated?,Deterministic Param?,Probe Steps Completed,Required Probe Steps,3-Step Compatible?,Status / Failure Reason
+BasicRBC,True,True,True,3,3,True,Completed 3/3 valid steps
+OptimizedRBC,True,True,True,3,3,True,Completed 3/3 valid steps
+HourRBC,True,True,True,3,3,True,Completed 3/3 valid steps
