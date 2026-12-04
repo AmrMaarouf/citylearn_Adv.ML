@@ -33,6 +33,7 @@ from reward_wrappers import DEFAULT_WEIGHTS, make_train_vec_env
 
 # ---- change these if needed -------------------------------------------------
 QUICK_TEST = False          # True = tiny run just to check everything works
+USE_GPU = False             # True = train the networks on GPU (Colab GPU runtime)
 
 SEED = GLOBAL_SEED          # 42. For multi-seed results run again with 43, 44
 REWARD_MODE = "cost_peak"   # "cost_peak" (recommended) or "default" — SAME for PPO/TD3!
@@ -56,13 +57,25 @@ SAC_PARAMS = dict(
 )
 # -----------------------------------------------------------------------------
 
+DEVICE = "cpu"
+if USE_GPU:
+    if torch.cuda.is_available():
+        DEVICE = "cuda"
+        # The env runs on CPU either way; the GPU only speeds up network updates.
+        # So on GPU we do 1 update per transition (4 per step of the 4 zones)
+        # instead of 1 per step: more learning for about the same time.
+        SAC_PARAMS["gradient_steps"] = 4
+        print("GPU:", torch.cuda.get_device_name(0))
+    else:
+        print("USE_GPU=True but no GPU found -> training on CPU")
+
 if QUICK_TEST:
     TOTAL_TIMESTEPS = 12_000
     EVAL_FREQ = 6_000
     EVAL_ZONES = ["ZONE1"]
     SAC_PARAMS["learning_starts"] = 1_000
 
-RUN_NAME = f"sac_{REWARD_MODE}_seed{SEED}" + ("_quicktest" if QUICK_TEST else "")
+RUN_NAME = f"sac_{REWARD_MODE}_seed{SEED}" + ("_gpu" if DEVICE == "cuda" else "") + ("_quicktest" if QUICK_TEST else "")
 MODEL_DIR = Path("models") / "sac" / RUN_NAME
 OUT_DIR = Path("sac_outputs") / RUN_NAME
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
@@ -137,7 +150,7 @@ class KPIEvalCallback(BaseCallback):
 train_env = make_train_vec_env(zones=EXPECTED_ZONES, seed=SEED, reward_mode=REWARD_MODE,
                                weights=REWARD_WEIGHTS, monitor_dir=str(OUT_DIR / "monitor"))
 
-model = SAC("MlpPolicy", train_env, seed=SEED, verbose=1, device="cpu", **SAC_PARAMS)
+model = SAC("MlpPolicy", train_env, seed=SEED, verbose=1, device=DEVICE, **SAC_PARAMS)
 
 eval_cb = KPIEvalCallback(EVAL_FREQ, EVAL_ZONES, SEED, MODEL_DIR, OUT_DIR / "eval_history.csv")
 ckpt_cb = CheckpointCallback(save_freq=max(EVAL_FREQ // train_env.num_envs, 1),
@@ -159,6 +172,7 @@ with open(OUT_DIR / "run_config.json", "w") as f:
         "reward_weights": REWARD_WEIGHTS, "total_timesteps": TOTAL_TIMESTEPS,
         "eval_freq": EVAL_FREQ, "eval_zones": list(EVAL_ZONES),
         "sac_params": {k: str(v) for k, v in SAC_PARAMS.items()},
+        "device": DEVICE,
         "train_minutes": train_minutes,
     }, f, indent=2)
 
