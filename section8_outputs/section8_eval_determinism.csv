@@ -1,0 +1,2 @@
+,Policy Tested,Seed,Both Runs Valid?,Run 1 Reward,Run 2 Reward,Reward Difference,Max Core KPI Difference,Exact Determinism?
+0,TariffAwareRBC Heuristic — ZONE1 (Single-Seed Audit),42,True,-1612811.9289407358,-1612811.9289407358,0.0,0.0,True

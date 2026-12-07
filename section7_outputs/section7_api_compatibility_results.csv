@@ -1,0 +1,6 @@
+Check,Result
+"Observation space (89, float32, finite)",True
+"Action space (25, float32, [-1,1])",True
+"reset() returns (obs, info)",True
+step() 5-tuple validated (OK),True
+check_env (Clean),True

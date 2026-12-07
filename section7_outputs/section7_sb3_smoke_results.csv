@@ -1,0 +1,4 @@
+Algorithm,Steps,Updates,Count Match?,Shapes Match?,Finite (before/after/Δ)?,Global L2 Δ,Tensors Changed,Trainable Params,Post-Step Clean?,Ckpt Size (B),Ckpt Shapes OK?,Ckpt Act Δ,Ckpt Reason,Ckpt OK?,Time (s),Status
+PPO,256,4,True,True,True/True/True,0.199554,13/13,21555,True,292583,True,0.0e+00,-,True,1.39,PASS
+SAC,256,48,True,True,True/True/True,5.099064,32/32,483638,True,4326760,True,0.0e+00,-,True,1.6,PASS
+TD3,256,48,True,True,True/True/True,16.228689,36/36,994054,True,7999153,True,0.0e+00,-,True,1.52,PASS
