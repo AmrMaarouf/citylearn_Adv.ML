@@ -1,0 +1,2 @@
+,Execution Mode,Zones,Per-Zone Construction Seed,vec.seed() Called,Standalone Reset Seeds,Initial Obs Match?,Initial Max |Obs Δ|,Steps Tested,Max Obs Diff,Max Rew Diff (f32 vs f32),Rew Roundoff (f64 vs f32),Roundoff Within 0.5 ULP?,Flags Type-Valid?,Dones Match?,Any Termination?,All Finite?,Status
+0,Synchronous DummyVecEnv,4,GLOBAL_SEED + idx,True,GLOBAL_SEED + idx,True,0.00e+00,24,0.00e+00,0.00e+00,1.34e-05,True,True,True,False,True,PASS

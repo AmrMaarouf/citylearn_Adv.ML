@@ -1,0 +1,362 @@
+{
+  "project": "Advanced ML Project \u2014 CityLearn 3.6.0",
+  "section": 9,
+  "branch": "mostafa_preprocessing",
+  "platform": "Windows 11",
+  "global_seed": 42,
+  "zones": [
+    "ZONE1",
+    "ZONE2",
+    "ZONE3",
+    "ZONE4"
+  ],
+  "interface_contract": {
+    "control_mode": "central_agent=True",
+    "wrapper_order": [
+      "CityLearnEnv",
+      "SharedMultiZoneObservationWrapper",
+      "NormalizedActionWrapper",
+      "SB3CentralAgentWrapper"
+    ],
+    "raw_obs_dim": 86,
+    "obs_dim": 89,
+    "action_dim": 25,
+    "bounds": [
+      -1.0,
+      1.0
+    ],
+    "dtype": "float32",
+    "vec_env": "DummyVecEnv",
+    "public_api_exports_count": 19,
+    "public_api_exports": [
+      "GLOBAL_SEED",
+      "EXPECTED_ZONES",
+      "EXPECTED_RAW_OBS_DIM",
+      "EXPECTED_OBS_DIM",
+      "EXPECTED_ACTION_DIM",
+      "CYCLICAL_PERIODS",
+      "CORE_KPI_MAP",
+      "SharedMultiZoneObservationWrapper",
+      "NormalizedActionWrapper",
+      "SB3CentralAgentWrapper",
+      "get_priced_schemas",
+      "validate_bounds_config",
+      "fit_global_obs_bounds",
+      "load_obs_bounds_config",
+      "make_env",
+      "make_multi_zone_vec_env",
+      "extract_district_kpis",
+      "evaluate_sb3_policy",
+      "audit_sb3_checkpoint_determinism"
+    ],
+    "rl_smoke_scope": "Interface compatibility verified; actual learning performance not evaluated in Section 9."
+  },
+  "versions": {
+    "python": "3.12.8",
+    "citylearn": "3.6.0",
+    "stable_baselines3": "2.9.0",
+    "gymnasium": "1.3.0",
+    "torch": "2.14.1",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5"
+  },
+  "verification_checks": [
+    {
+      "Handoff Check": "Fresh-Subprocess Standalone Import & 19-Symbol Public API",
+      "Scope": "Subprocess / Runtime Import",
+      "Status": "PASS",
+      "Time (s)": 6.12,
+      "Detail": "Fresh Python subprocess passed; 19/19 __all__ symbols verified; IPython not loaded"
+    },
+    {
+      "Handoff Check": "PRICED_SCHEMAS Consistency & On-Disk Existence",
+      "Scope": "Filesystem / Runtime",
+      "Status": "PASS",
+      "Time (s)": 0.0,
+      "Detail": "4/4 zone schema.json files exist & match PRICED_SCHEMAS 1-to-1"
+    },
+    {
+      "Handoff Check": "Frozen Bounds Round-Trip, Cyclical & Zero-Span/Zero-Width Tests",
+      "Scope": "Bounds + Synthetic Unit Tests",
+      "Status": "PASS",
+      "Time (s)": 0.01,
+      "Detail": "Exact match (max \u0394=0.00e+00, span \u0394=0.00e+00, types=29->32); zero-span drift & zero-width action synthetic tests passed"
+    },
+    {
+      "Handoff Check": "make_env() + SB3 check_env(warn=True) + Wrapper Safety [ZONE1-ZONE4]",
+      "Scope": "CityLearn 3.6.0 Runtime",
+      "Status": "PASS",
+      "Time (s)": 6.1,
+      "Detail": "4/4 zones clean: check_env, 89-dim obs, 25-dim act, NaN/Inf/OOB/coercion passed"
+    },
+    {
+      "Handoff Check": "make_multi_zone_vec_env() Guards/Rollback + PPO / SAC / TD3 Smoke",
+      "Scope": "Synthetic Unit Tests + CityLearn Runtime",
+      "Status": "PASS",
+      "Time (s)": 13.59,
+      "Detail": "Guards & Rollback OK | PPO:OK | SAC:OK | TD3:OK | Interface compatibility verified; actual learning performance not evaluated in Section 9."
+    },
+    {
+      "Handoff Check": "KPI/Determinism/DAG Unit Tests + Live ZONE1 Full-Year Evaluation",
+      "Scope": "Synthetic Unit Tests + CityLearn Runtime",
+      "Status": "PASS",
+      "Time (s)": 34.42,
+      "Detail": "Synthetic OK | Live ZONE1: 8759/8759 steps (ts=8759), day_type=[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0], max |NoCtrl KPI - 1.0| = 4.62e-08"
+    }
+  ],
+  "synthetic_unit_tests": [
+    {
+      "Synthetic Test": "Zero-span observation + OOB drift detection",
+      "Status": "PASS"
+    },
+    {
+      "Synthetic Test": "Zero-width action mapping/unmapping",
+      "Status": "PASS"
+    },
+    {
+      "Synthetic Test": "VecEnv partial-init rollback (mid-init & seed failure)",
+      "Status": "PASS"
+    },
+    {
+      "Synthetic Test": "safe_close_s9() VecEnv cleanup on sub-env close error",
+      "Status": "PASS"
+    },
+    {
+      "Synthetic Test": "Optional KPI (NaN & None) JSON-safe + required KPI guards",
+      "Status": "PASS"
+    },
+    {
+      "Synthetic Test": "Determinism audit (trajectory & summary + mismatch + avail mismatch)",
+      "Status": "PASS"
+    },
+    {
+      "Synthetic Test": "11-Gate DAG & non-vacuous cleanup/verdict logic",
+      "Status": "PASS"
+    }
+  ],
+  "cyclical_bounds_declared": {
+    "month": {
+      "index": 0,
+      "declared_low": 1.0,
+      "declared_high": 12.0,
+      "expected_1_to_period": [
+        1.0,
+        12.0
+      ],
+      "matches_1_to_period": true
+    },
+    "day_type": {
+      "index": 1,
+      "declared_low": 1.0,
+      "declared_high": 7.0,
+      "expected_1_to_period": [
+        1.0,
+        7.0
+      ],
+      "matches_1_to_period": true
+    },
+    "hour": {
+      "index": 2,
+      "declared_low": 1.0,
+      "declared_high": 24.0,
+      "expected_1_to_period": [
+        1.0,
+        24.0
+      ],
+      "matches_1_to_period": true
+    }
+  },
+  "live_zone1_kpi_audit": {
+    "zone": "ZONE1",
+    "steps": 8759,
+    "final_time_step": 8759,
+    "cum_reward": -1550461.6797439158,
+    "max_abs_deviation_from_unit_no_control": 4.617484428148799e-08,
+    "raw_electricity_cost_usd": 579019.9786150169,
+    "raw_peak_demand_kw": 578.2992897033691,
+    "raw_peak_kw_status": "AVAILABLE",
+    "official_kpis": {
+      "Electricity Cost": 1.0,
+      "Net Consumption": 1.0,
+      "Carbon Emissions": 1.0,
+      "All-Time Peak": 0.9999999538251557,
+      "Daily Peak Avg": 1.000000000429372,
+      "Ramping": 1.0000000039634074,
+      "1 - Daily LF": 1.000000002548735,
+      "1 - Monthly LF": 1.0000000069597568
+    },
+    "cyclical_domain_observed_zone1": {
+      "month": {
+        "period": 12.0,
+        "observed_unique": [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          9.0,
+          10.0,
+          11.0,
+          12.0
+        ],
+        "observed_count": 12,
+        "within_1_to_period": true,
+        "exact_1_to_period_coverage": true
+      },
+      "day_type": {
+        "period": 7.0,
+        "observed_unique": [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0
+        ],
+        "observed_count": 7,
+        "within_1_to_period": true,
+        "exact_1_to_period_coverage": true
+      },
+      "hour": {
+        "period": 24.0,
+        "observed_unique": [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          9.0,
+          10.0,
+          11.0,
+          12.0,
+          13.0,
+          14.0,
+          15.0,
+          16.0,
+          17.0,
+          18.0,
+          19.0,
+          20.0,
+          21.0,
+          22.0,
+          23.0,
+          24.0
+        ],
+        "observed_count": 24,
+        "within_1_to_period": true,
+        "exact_1_to_period_coverage": true
+      }
+    }
+  },
+  "pre_summary_deliverables": [
+    {
+      "artifact": "obs_bounds_config.json",
+      "success": true,
+      "size_bytes": 7792,
+      "error": "-"
+    },
+    {
+      "artifact": "citylearn_env_factory.py",
+      "success": true,
+      "size_bytes": 66172,
+      "error": "-"
+    },
+    {
+      "artifact": "TEAM_HANDOFF_GUIDE.md",
+      "success": true,
+      "size_bytes": 11727,
+      "error": "-"
+    }
+  ],
+  "summary_json_export_metadata": {
+    "filename": "section9_outputs/section9_handoff_summary.json",
+    "write_strategy": "temp_validate_before_replace_and_revalidate_after_replace",
+    "post_export_status_note": "Gate `summary_json_exported` is recorded as PENDING_POST_WRITE_VERIFICATION inside this file to prevent circular self-certification. Authoritative post-replace PASS/FAIL status, final size_bytes, and final S9_VERDICT are finalized at runtime after post-replace read-back."
+  },
+  "pre_export_verdict": "PRE_EXPORT_READY_PENDING_SUMMARY_JSON_VERIFICATION",
+  "mandatory_gates": [
+    {
+      "key": "bounds_exported",
+      "label": "Frozen 4-zone global bounds exported & validated (obs_bounds_config.json)",
+      "status": "PASS",
+      "reason": "-"
+    },
+    {
+      "key": "factory_written",
+      "label": "Standalone factory module written & syntax-compiled (citylearn_env_factory.py)",
+      "status": "PASS",
+      "reason": "-"
+    },
+    {
+      "key": "handoff_guide_written",
+      "label": "Team handoff documentation written & verified (TEAM_HANDOFF_GUIDE.md)",
+      "status": "PASS",
+      "reason": "-"
+    },
+    {
+      "key": "schema_paths_verified",
+      "label": "PRICED_SCHEMAS files exist & match standalone factory resolution",
+      "status": "PASS",
+      "reason": "-"
+    },
+    {
+      "key": "standalone_import_ok",
+      "label": "Fresh-subprocess clean import & 19-symbol __all__ API verified",
+      "status": "PASS",
+      "reason": "-"
+    },
+    {
+      "key": "bounds_roundtrip_ok",
+      "label": "Loaded obs_bounds_config.json matches Section 5 bounds + zero-span/cyclical checks",
+      "status": "PASS",
+      "reason": "-"
+    },
+    {
+      "key": "make_env_check_env",
+      "label": "make_env() + SB3 check_env(warn=True) + wrapper safety across ZONE1-ZONE4",
+      "status": "PASS",
+      "reason": "-"
+    },
+    {
+      "key": "vec_env_and_algos",
+      "label": "make_multi_zone_vec_env() guards/rollback + PPO / SAC / TD3 interface smoke",
+      "status": "PASS",
+      "reason": "-"
+    },
+    {
+      "key": "kpi_validation",
+      "label": "KPI/determinism unit tests + live ZONE1 full-year (8,759-step) evaluation",
+      "status": "PASS",
+      "reason": "-"
+    },
+    {
+      "key": "cleanup",
+      "label": "All created environments & VecEnvs cleanly closed (0 close errors)",
+      "status": "PASS",
+      "reason": "-"
+    },
+    {
+      "key": "summary_json_exported",
+      "label": "Summary JSON atomically exported (pre- & post-replace validated)",
+      "status": "PENDING_POST_WRITE_VERIFICATION",
+      "reason": "Verified at runtime after os.replace(); see runtime Gate Table & Export Manifest."
+    }
+  ],
+  "warning_summary": {
+    "counts": {
+      "CRITICAL": 0,
+      "EXPECTED_BENIGN": 0,
+      "REVIEW_UNEXPECTED": 0
+    },
+    "grouped_warnings": []
+  },
+  "close_errors": [],
+  "export_errors_pre_summary": []
+}
