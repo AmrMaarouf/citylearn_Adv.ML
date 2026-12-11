@@ -1,0 +1,43 @@
+{
+  "run_name": "tune_t02_lownoise_lr3e4_sig005_gs1_seed42_quicktest",
+  "algorithm": "TD3",
+  "seed": 42,
+  "train_zones": [
+    "ZONE1",
+    "ZONE2",
+    "ZONE3"
+  ],
+  "eval_zones": [
+    "ZONE4"
+  ],
+  "reward_mode": "cost_peak",
+  "reward_weights": {
+    "cost": 1.0,
+    "peak": 1.0,
+    "ramp": 1.0
+  },
+  "total_timesteps": 6000,
+  "eval_freq": 3000,
+  "action_noise_sigma": 0.05,
+  "td3_params": {
+    "learning_rate": 0.0003,
+    "buffer_size": 300000,
+    "learning_starts": 1000,
+    "batch_size": 256,
+    "tau": 0.005,
+    "gamma": 0.99,
+    "train_freq": 1,
+    "gradient_steps": 1,
+    "policy_delay": 2,
+    "target_policy_noise": 0.2,
+    "target_noise_clip": 0.5,
+    "policy_kwargs": {
+      "net_arch": [
+        256,
+        256
+      ]
+    }
+  },
+  "device": "cpu",
+  "train_minutes": 2.2714876492818195
+}
