@@ -1,0 +1,37 @@
+{
+  "selected_trial": "t04_lowlr_lr1e4_sig010_gs1",
+  "selection_metric": "val_final_avg_kpi_score",
+  "val_avg_kpi_score": 0.9623398325858383,
+  "rbc_val_avg_kpi_score": 1.0490535300159547,
+  "beats_rbc_on_val": true,
+  "train_zones_during_tuning": [
+    "ZONE1",
+    "ZONE2",
+    "ZONE3"
+  ],
+  "val_zones_during_tuning": [
+    "ZONE4"
+  ],
+  "tuned_gradient_steps": 1,
+  "recommended_4zone_gradient_steps": 1,
+  "action_noise_sigma": 0.1,
+  "td3_params": {
+    "learning_rate": 0.0001,
+    "buffer_size": 300000,
+    "learning_starts": 8760,
+    "batch_size": 256,
+    "tau": 0.005,
+    "gamma": 0.99,
+    "train_freq": 1,
+    "gradient_steps": 1,
+    "policy_delay": 2,
+    "target_policy_noise": 0.2,
+    "target_noise_clip": 0.5,
+    "policy_kwargs": {
+      "net_arch": [
+        256,
+        256
+      ]
+    }
+  }
+}

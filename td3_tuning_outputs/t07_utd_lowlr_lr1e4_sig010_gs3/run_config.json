@@ -1,0 +1,43 @@
+{
+  "run_name": "tune_t07_utd_lowlr_lr1e4_sig010_gs3_seed42",
+  "algorithm": "TD3",
+  "seed": 42,
+  "train_zones": [
+    "ZONE1",
+    "ZONE2",
+    "ZONE3"
+  ],
+  "eval_zones": [
+    "ZONE4"
+  ],
+  "reward_mode": "cost_peak",
+  "reward_weights": {
+    "cost": 1.0,
+    "peak": 1.0,
+    "ramp": 1.0
+  },
+  "total_timesteps": 120000,
+  "eval_freq": 40000,
+  "action_noise_sigma": 0.1,
+  "td3_params": {
+    "learning_rate": 0.0001,
+    "buffer_size": 300000,
+    "learning_starts": 8760,
+    "batch_size": 256,
+    "tau": 0.005,
+    "gamma": 0.99,
+    "train_freq": 1,
+    "gradient_steps": 3,
+    "policy_delay": 2,
+    "target_policy_noise": 0.2,
+    "target_noise_clip": 0.5,
+    "policy_kwargs": {
+      "net_arch": [
+        256,
+        256
+      ]
+    }
+  },
+  "device": "cuda",
+  "train_minutes": 26.479297967751823
+}

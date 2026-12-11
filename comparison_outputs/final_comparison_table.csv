@@ -1,0 +1,5 @@
+Policy,Seeds,Electricity Cost,Net Consumption,Carbon Emissions,All-Time Peak,Daily Peak Avg,Ramping,1 - Daily LF,1 - Monthly LF,Avg KPI Score,Cost ($),Peak (kW),Train time (min)
+No-Control (Zero Action),-,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,"496,632",565.3,-
+CityLearn BasicRBC,-,0.8901,1.0428,1.0234,0.8130,1.0680,1.2724,1.0892,0.9736,1.0216,"442,988",459.6,-
+SB3 TariffAwareRBC (Heuristic),-,0.9539,1.0636,1.0468,0.9938,1.0587,1.3375,1.0475,0.9710,1.0591,"471,997",561.8,-
+TD3 (final),3,0.9863 ± 0.0147,1.0487 ± 0.0060,1.0390 ± 0.0063,0.9594 ± 0.0464,0.9729 ± 0.0259,1.0719 ± 0.0694,0.9209 ± 0.0263,0.9727 ± 0.0144,0.9965 ± 0.0213,"489,780 ± 6,281",542.8 ± 25.9,79
