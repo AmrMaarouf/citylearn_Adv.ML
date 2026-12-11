@@ -8,6 +8,7 @@
 # Quick-test runs (folder name ends with "_quicktest") are ignored.
 
 # %% 1. Load results
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -15,6 +16,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+_REPO_ROOT = Path(__file__).resolve().parent
+_MOSTAFA_DIR = _REPO_ROOT / "mostafa"
+if _MOSTAFA_DIR.is_dir() and str(_MOSTAFA_DIR) not in sys.path:
+    sys.path.insert(0, str(_MOSTAFA_DIR))
 
 from citylearn_env_factory import CORE_KPI_MAP
 
@@ -29,14 +35,28 @@ per_seed_rows = []     # one row per (algorithm, seed): 4-zone average of each K
 curves = {}            # algorithm -> list of eval_history tables (one per seed)
 train_minutes = {}
 
+ALGO_SEARCH_DIRS = {
+    "ppo": [_REPO_ROOT / "ppo_outputs", _REPO_ROOT / "Mariam" / "ppo_outputs"],
+    "sac": [_REPO_ROOT / "sac_outputs", _REPO_ROOT / "Ahmed" / "sac_outputs"],
+    "td3": [_REPO_ROOT / "td3_outputs", _REPO_ROOT / "Amr" / "td3_outputs"],
+}
+
 for algo in ALGOS:
-    algo_dir = Path(f"{algo}_outputs")
-    if not algo_dir.is_dir():
-        print(f"{algo.upper()}: no {algo_dir}/ folder yet, skipped")
+    candidate_dirs = [d for d in ALGO_SEARCH_DIRS.get(algo, [Path(f"{algo}_outputs")]) if d.is_dir()]
+    if not candidate_dirs:
+        print(f"{algo.upper()}: no {algo}_outputs/ folder yet, skipped")
         continue
-    for run_dir in sorted(algo_dir.iterdir()):
-        if not run_dir.is_dir() or run_dir.name.endswith("_quicktest"):
+    seen_runs = set()
+    run_dirs = [
+        run_dir
+        for algo_dir in candidate_dirs
+        for run_dir in sorted(algo_dir.iterdir())
+        if run_dir.is_dir() and not run_dir.name.endswith("_quicktest")
+    ]
+    for run_dir in run_dirs:
+        if run_dir.name in seen_runs:
             continue
+        seen_runs.add(run_dir.name)
         res_file = run_dir / f"{algo}_per_zone_results.csv"
         if not res_file.is_file():
             print(f"{run_dir}: no results file (training not finished?), skipped")
@@ -68,7 +88,12 @@ per_seed.to_csv(OUT_DIR / "per_seed_results.csv", index=False)
 
 
 # %% 2. Summary table: mean (and std over seeds) + baselines
-baselines = pd.read_csv("section8_outputs/section8_mean_baselines.csv")
+_baseline_candidates = [
+    _REPO_ROOT / "section8_outputs" / "section8_mean_baselines.csv",
+    _MOSTAFA_DIR / "section8_outputs" / "section8_mean_baselines.csv",
+]
+_baseline_path = next((p for p in _baseline_candidates if p.is_file()), _baseline_candidates[0])
+baselines = pd.read_csv(_baseline_path)
 table_rows = []
 for _, b in baselines.iterrows():
     row = {"Policy": b["Policy"], "Seeds": "-"}
