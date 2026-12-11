@@ -9,6 +9,7 @@
 
 # %% 1. Imports & config
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -21,6 +22,13 @@ import torch
 from stable_baselines3 import SAC
 from stable_baselines3.common.callbacks import BaseCallback, CallbackList, CheckpointCallback
 from stable_baselines3.common.utils import set_random_seed
+
+_THIS_DIR = Path(__file__).resolve().parent
+_REPO_ROOT = _THIS_DIR.parent if _THIS_DIR.name == "Ahmed" else _THIS_DIR
+_MOSTAFA_DIR = _REPO_ROOT / "mostafa"
+for _p in (_REPO_ROOT, _MOSTAFA_DIR):
+    if _p.is_dir() and str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 from citylearn_env_factory import (
     CORE_KPI_MAP,
@@ -195,7 +203,12 @@ print(per_zone_df[show_cols].to_string(index=False))
 
 
 # %% 5. Comparison table vs baselines (macro average over 4 zones)
-baselines = pd.read_csv("section8_outputs/section8_mean_baselines.csv")
+_baseline_candidates = [
+    _REPO_ROOT / "section8_outputs" / "section8_mean_baselines.csv",
+    _MOSTAFA_DIR / "section8_outputs" / "section8_mean_baselines.csv",
+]
+_baseline_path = next((p for p in _baseline_candidates if p.is_file()), _baseline_candidates[0])
+baselines = pd.read_csv(_baseline_path)
 rows = []
 for _, b in baselines.iterrows():
     row = {"Policy": b["Policy"]}

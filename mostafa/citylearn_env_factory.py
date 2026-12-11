@@ -97,17 +97,28 @@ __all__ = [
 ]
 
 
+def _resolve_priced_dir(root: Path, explicit_root: bool) -> Path:
+    candidates = [root / "priced", root / "data" / "priced"]
+    if not explicit_root:
+        candidates.extend([root.parent / "data" / "priced", root.parent / "priced"])
+    for cand in candidates:
+        if (cand / "zone1_priced" / "schema.json").is_file() or cand.is_dir():
+            return cand
+    return candidates[0]
+
+
 def get_priced_schemas(
     project_root: Optional[Path | str] = None,
     verify_exists: bool = False,
 ) -> Dict[str, Path]:
     """
     Return ordered mapping of ZONE1..ZONE4 -> priced schema.json paths.
-    Resolves relative to this module's directory unless `project_root` is provided.
-    Never falls back silently to unrelated datasets.
+    Resolves relative to this module's directory (or repo `data/priced`) unless
+    `project_root` is provided. Never falls back silently to unrelated datasets.
     """
-    root = Path(project_root).resolve() if project_root is not None else DEFAULT_PROJECT_ROOT
-    priced_dir = root / "priced"
+    explicit_root = project_root is not None
+    root = Path(project_root).resolve() if explicit_root else DEFAULT_PROJECT_ROOT
+    priced_dir = _resolve_priced_dir(root, explicit_root=explicit_root)
     schemas = {
         "ZONE1": (priced_dir / "zone1_priced" / "schema.json").resolve(),
         "ZONE2": (priced_dir / "zone2_priced" / "schema.json").resolve(),
@@ -334,7 +345,14 @@ def load_obs_bounds_config(
     Raises FileNotFoundError if missing unless `allow_refit=True` is explicitly passed.
     """
     root = Path(project_root).resolve() if project_root is not None else DEFAULT_PROJECT_ROOT
-    path = Path(config_path).resolve() if config_path is not None else (root / "obs_bounds_config.json")
+    if config_path is not None:
+        path = Path(config_path).resolve()
+    else:
+        path = root / "obs_bounds_config.json"
+        if not path.is_file() and project_root is not None:
+            alt_path = root / "mostafa" / "obs_bounds_config.json"
+            if alt_path.is_file():
+                path = alt_path
     if not path.is_file():
         if allow_refit:
             return fit_global_obs_bounds(

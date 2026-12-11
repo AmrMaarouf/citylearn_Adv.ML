@@ -31,12 +31,18 @@ IMPORTANT for the team: PPO, SAC and TD3 must all be trained with the SAME
 reward_mode and weights, otherwise the comparison is not fair.
 """
 
+import sys
+from pathlib import Path
 from typing import List, Optional
 
 import gymnasium as gym
 import numpy as np
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv
+
+_MOSTAFA_DIR = Path(__file__).resolve().parent / "mostafa"
+if _MOSTAFA_DIR.is_dir() and str(_MOSTAFA_DIR) not in sys.path:
+    sys.path.insert(0, str(_MOSTAFA_DIR))
 
 from citylearn_env_factory import EXPECTED_ZONES, GLOBAL_SEED, make_env
 
