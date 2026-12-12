@@ -1,0 +1,2 @@
+Model,Zone,Seed,Audit Mode,Traj Shapes Match?,Max |Obs Traj Diff|,Max |Act Traj Diff|,Max |Step Rew Diff|,Flags Match?,Raw Availability Match?,Cum Reward Diff,Max |Core KPI Diff|,Max |Raw Metric Diff|,Exact Same-Runtime Equality?,Numerical Equality (atol/rtol)?
+PPO,ZONE1,43,summary,,,,,,True,0.0,0.0,0.0,True,True
