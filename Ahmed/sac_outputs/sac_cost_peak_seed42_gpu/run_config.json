@@ -1,0 +1,22 @@
+{
+  "run_name": "sac_cost_peak_seed42_gpu",
+  "seed": 42,
+  "total_timesteps": 200000,
+  "device": "cuda (T4)",
+  "stopped_early_at_checkpoint": "sac_200000_steps.zip",
+  "stop_reason": "Colab GPU quota exhausted",
+  "train_minutes": 191.10911598205567,
+  "sac_params": {
+    "learning_rate": "0.0003",
+    "buffer_size": "300000",
+    "learning_starts": "8760",
+    "batch_size": "256",
+    "tau": "0.005",
+    "gamma": "0.99",
+    "train_freq": "1",
+    "gradient_steps": "4",
+    "ent_coef": "auto",
+    "policy_kwargs": "{'net_arch': [256, 256]}"
+  },
+  "reward_mode": "cost_peak"
+}
